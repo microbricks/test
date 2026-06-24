@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>SpaceOS VR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="spaceos.js"></script>
+
+  <style>
+    #bgVideo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: -1;
+      display: none;
+    }
+
+    #ui {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+    }
+
+    .appBtn {
+      padding: 15px 25px;
+      background: #222;
+      color: white;
+      border-radius: 12px;
+      font-size: 18px;
+      border: 2px solid #444;
+    }
+  </style>
+</head>
+<body>
+
+<!-- CAMERA ACHTERGROND -->
+<video id="bgVideo" autoplay playsinline></video>
+
+<!-- SPACEOS UI -->
+<div id="ui">
+  <button class="appBtn" id="openBrowser">Browser</button>
+  <button class="appBtn" id="openNotes">Notities</button>
+  <button class="appBtn" id="openSettings">Instellingen</button>
+
+  <!-- ⭐ NIEUWE KNOP -->
+  <button class="appBtn" id="cameraBgBtn">Camera Background</button>
+</div>
+
+<!-- VR SCENE -->
+<a-scene>
+  <a-entity id="cameraRig" position="0 1.6 0">
+    <a-entity camera look-controls></a-entity>
+  </a-entity>
+
+  <a-sky color="#101010"></a-sky>
+</a-scene>
+
+</body>
+</html>
